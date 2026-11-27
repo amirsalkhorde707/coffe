@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FEFAE0">
+<meta name="description" content="منوی کافه چی">
+<title>منوی کافه چی</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+:root{--primary:#D4A373;--secondary:#FAEDCD;--dark:#333;--cream:#FEFAE0;--r1:12px;--r2:20px;--shadow:0 8px 24px #33333312;--shadow-hover:0 14px 32px #33333320}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:142px}
+body{margin:0;background:var(--cream);color:var(--dark);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit}
+.wrap{width:min(100% - 32px,640px);margin-inline:auto}
+
+.site-header{position:sticky;top:0;z-index:5;background:#FEFAE0ef;border-bottom:1px solid #3333330a;transition:background .25s,box-shadow .25s}
+.site-header.scrolled{background:#FEFAE0d9;backdrop-filter:blur(14px);box-shadow:0 4px 20px #33333312}
+.header-inner{min-height:76px;display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--secondary);font-size:25px;flex:none}
+.brand h1{font-size:19px;line-height:1.35;margin:0;font-weight:800}
+
+.hero{padding:24px 0 16px}
+.hero-card{padding:22px 20px;border-radius:var(--r2);background:linear-gradient(125deg,#D4A373,#e8c49c 62%,#FAEDCD);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero-card:after{content:"☕";position:absolute;left:18px;bottom:-24px;font-size:98px;opacity:.13;transform:rotate(-14deg)}
+.hero-card h2{font-size:20px;margin:0 0 4px}
+.hero-card p{margin:0 0 14px;font-size:14px;max-width:80%}
+.hours{display:inline-flex;align-items:center;gap:6px;background:#fff9e8d9;border:1px solid #fff9e8;border-radius:30px;padding:5px 12px;font-size:12px;font-weight:600}
+
+.menu-nav{position:sticky;top:76px;z-index:4;background:#FEFAE0ef;backdrop-filter:blur(10px);padding:10px 0 12px;border-bottom:1px solid #3333330a}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 1px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:1px solid #e4d8c4;border-radius:999px;background:#fffaf0;color:#514b42;white-space:nowrap;padding:8px 15px;font-size:13px;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s;min-height:42px}
+.tab:hover{border-color:var(--primary)}
+.tab[aria-pressed="true"]{background:var(--dark);color:#fff;border-color:var(--dark);box-shadow:0 4px 12px #33333320}
+.tab:active,.contact:active{transform:scale(.97)}
+:focus-visible{outline:3px solid #8a572b;outline-offset:3px}
+
+.menu-section{padding:24px 0 52px}
+.section-title{font-size:19px;margin:0 0 16px}
+.menu-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.menu-card{background:#fffdf7;border:1px solid #3333330a;border-radius:var(--r1);overflow:hidden;box-shadow:var(--shadow);transition:opacity .25s,transform .25s,box-shadow .25s;opacity:0;transform:translateY(12px)}
+.menu-card.revealed{opacity:1;transform:none}
+.menu-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-3px)}
+
+.item-art{background:linear-gradient(135deg,#FAEDCD,#f3dfbd 55%,#e8c49c);overflow:hidden;line-height:0}
+.item-art img{width:100%;height:auto;display:block}
+.item-art .fallback{display:grid;place-items:center;height:150px;font-size:48px;line-height:1.8}
+
+.item-content{padding:14px 16px 15px}
+.item-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.item-name{font-size:16px;font-weight:700;margin:0}
+.badge{font-size:10px;line-height:1.5;padding:3px 9px;border-radius:20px;background:#e5efdf;color:#38543b;white-space:nowrap}
+.item-desc{font-size:12px;color:#70695f;margin:5px 0 13px;min-height:24px}
+.item-desc:empty{min-height:8px}
+.item-bottom{border-top:1px solid #3333330d;padding-top:10px;display:flex;justify-content:flex-end;align-items:baseline;gap:5px;font-size:12px;color:#71665a}
+.price{font-size:15px;font-weight:800;color:#69451f}
+
+.site-footer{background:#333;color:#f8f0df;padding:26px 0 18px}
+.footer-grid{display:grid;gap:8px;font-size:13px}
+.footer-grid p{margin:0}
+.footer-grid a{text-decoration:none}
+.footer-grid a:hover{text-decoration:underline}
+.credit{border-top:1px solid #ffffff22;margin-top:20px;padding-top:12px;text-align:center;color:#c9beac;font-size:11px}
+.contact{position:fixed;bottom:18px;left:16px;z-index:6;display:flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;background:var(--dark);color:#fff;text-decoration:none;font-size:13px;font-weight:600;box-shadow:0 6px 18px #0003;transition:transform .25s,background .25s}
+.contact:hover{background:#60492f;transform:translateY(-2px)}
+
+@media(min-width:640px){
+.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.hero-card{padding:26px 28px}
+.hero-card h2{font-size:22px}
+.menu-section{padding-top:28px}
+.footer-grid{grid-template-columns:1fr 1fr;column-gap:24px}
+}
+@media(hover:none){.menu-card:hover{transform:none;box-shadow:var(--shadow)}}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+.menu-card{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="site-header" id="siteHeader">
+<div class="wrap header-inner"><div class="logo" aria-hidden="true">☕</div><div class="brand"><h1>کافه چی</h1></div></div>
+</header>
+<main>
+<section class="hero wrap" aria-label="خوش‌آمدگویی">
+<div class="hero-card"><h2>لحظه‌ای برای خودت ☀️</h2><p>به کافه چی خوش آمدید؛ عطر قهوه و حال خوب منتظر شماست.</p><span class="hours">◷ ساعت کاری: ۶ صبح تا پاسی از شب</span></div>
+</section>
+<nav class="menu-nav" aria-label="دسته‌بندی منو">
+<div class="wrap tabs" id="tabs" role="group" aria-label="فیلتر دسته‌بندی منو"></div>
+</nav>
+<section class="menu-section wrap" aria-labelledby="menuTitle">
+<h2 class="section-title" id="menuTitle">منوی کافه چی</h2>
+<div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-grid">
+<p><a href="tel:09376847442" aria-label="تماس با کافه چی">09376847442</a></p>
+<p>اینستاگرام: <a href="https://instagram.com/coffee___chi" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام کافه چی">coffee___chi</a></p>
+</div>
+<div class="credit">طراحی و توسعه: امیر علی سالخورده</div>
+</div>
+</footer>
+
+
+<script>
+
+// لیست کامل منو (شامل صبحانه + اطلاعات شما با لینک‌های صحیح عکس‌ها)
+const menu = [
+ 
+  {name: 'قهوه',emoji: '',items: [
+      ['اسپرسو', 110000, 'https://i.ibb.co/DPffqtQB/1.jpg'],
+      ['امریکانو', 130000, 'https://i.ibb.co/fdcD3930/2.jpg'],
+      ['لاته', 190000, 'https://i.ibb.co/TBNhbfSt/3.jpg'],
+      ['کاپوچینو', 200000, 'https://i.ibb.co/3tRpcCq/4.jpg'],
+      ['موکا', 210000, 'https://i.ibb.co/Y4Tv9FjX/5.jpg'],
+      ['کارامل ماکیاتو', 210000, 'https://i.ibb.co/JWCP9bW7/6.jpg'],
+      ['هات چاکلت', 200000, 'https://i.ibb.co/VYgbR2y6/7.jpg'],
+      ['وایت چاکلت', 0, 'https://i.ibb.co/CsM0RwFx/8.jpg'],
+      ['شیر نسکافه', 180000, 'https://i.ibb.co/mCcW9YRq/9.jpg'],
+      ['ماسالا', 190000, 'https://i.ibb.co/4gNqnsKx/10.jpg'],
+      ['چای ترک', 190000, 'https://i.ibb.co/3mwRxGFw/11.jpg']]},
+  {name: 'چای و دمنوش',emoji: '',items: [
+      ['چای سبز', 70000, 'https://i.ibb.co/cKKhmHPb/12.jpg'],
+      ['چای سیاه', 40000, 'https://i.ibb.co/s9W8876F/13.jpg'],
+      ['گل گاوزبون', 70000, 'https://i.ibb.co/ymC81PRM/14.jpg'],
+      ['گل گاوزبون (مخصوص کافه چی)', 100000, 'https://i.ibb.co/ymC81PRM/14.jpg'],
+      ['به و سیب', 0, 'https://i.ibb.co/nsBCLdps/16.jpg'],
+      ['بابونه', 0, 'https://i.ibb.co/208mLPJw/17.jpg'],
+      ['چای ترش', 0, 'https://i.ibb.co/xtmSD0Ck/18.jpg'],
+      ['آویشن', 80000, 'https://i.ibb.co/JFmwLdTn/19.jpg'],
+      ['زنجبیل و دارچین', 0, 'https://i.ibb.co/LdwVjgdf/20.jpg']]},
+  {name: 'نوشیدنی سرد',emoji: '',items: [
+      ['موهیتو', 180000, 'https://i.ibb.co/RGPbwfQV/21.jpg'],
+      ['ردموهیتو', 200000, 'https://i.ibb.co/8LL2Ty5Y/22.jpg'],
+      ['لیموناد', 0, 'https://i.ibb.co/d9WL4cC/23.jpg'],
+      ['آیس آمریکانو', 150000, 'https://i.ibb.co/4wxCm6c3/24.jpg'],
+      ['آیس لاته', 200000, 'https://i.ibb.co/B5F2JNmQ/25.jpg'],
+      ['آیس موکا', 220000, 'https://i.ibb.co/SDFRZ4zB/26.jpg'],
+      ['آیس وانیل', 0, 'https://i.ibb.co/0V19QHQ2/27.jpg'],
+      ['آیس کارامل ماکیاتو', 205000, 'https://i.ibb.co/PsBgcB1v/28.jpg'],
+      ['آفوگاتو', 210000, 'https://i.ibb.co/qvGQ33Y/29.jpg'],
+      ['آب هویج', 220000, 'https://i.ibb.co/fYwdCRDM/30.jpg']]},
+  {name: 'شیک',emoji: '',items: [
+      ['نوتلا', 320000, 'https://i.ibb.co/CswRSwFZ/31.jpg'],
+      ['توت فرنگی', 310000, 'https://i.ibb.co/NnY5fWp8/32.jpg'],
+      ['شکلات', 310000, 'https://i.ibb.co/v6VMcFG8/33.jpg'],
+      ['موز', 290000, 'https://i.ibb.co/tpLTb3Kh/34.jpg'],
+      ['موز و کره بادام زمینی', 310000, 'https://i.ibb.co/GfyG97sh/35.jpg'],
+      ['نسکافه', 280000, 'https://i.ibb.co/0RJFBjdN/36.jpg'],
+      ['شیک طالبی', 280000, 'https://i.ibb.co/2143XtNq/37.jpg'],
+      ['شیک موز بستنی', 290000, 'https://i.ibb.co/dsDxGYjK/38.jpg'],
+      ['شیر موز', 220000, 'https://i.ibb.co/m5Wsfj4k/39.jpg']]},
+  {name: 'بستنی',emoji: '',items: [
+      ['وانیلی', 0, 'https://i.ibb.co/67ZfRSWw/40.jpg'],
+      ['شکلاتی', 0, 'https://i.ibb.co/Jw7zyrgz/41.jpg'],
+      ['طالبی', 0, 'https://i.ibb.co/vCKjzMkk/42.jpg'],
+      ['زعفران', 0, 'https://i.ibb.co/s9nyCrBp/43.jpg']]},
+  {name: 'صبحانه',emoji: '',items: [
+      ['نیمرو', 50000, ''],
+      ['نان و پنیر', 45000, ''],
+      ['املت گوجه', 70000, '']]},
+];
+
+// منطق پردازش منو و نمایش در صفحه
+const menuItems = menu.flatMap(c => c.items.map(([name, price, img, emoji]) => {
+    const finalImg = (img && img.startsWith('http')) ? img : (img ? 'images/' + img : '');
+    return { category: c.name, name, price, img: finalImg, emoji: emoji || c.emoji };
+}));
+
+const grid = document.getElementById('menuGrid');
+const tabsEl = document.getElementById('tabs');
+const header = document.getElementById('siteHeader');
+const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const priceText = p => p > 0 ? fa(p.toLocaleString('en-US')) : '—';
+
+const observer = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+        e.target.classList.add('revealed');
+        observer.unobserve(e.target);
+    }
+}), { threshold: .08 }) : null;
+
+function art(i) {
+    const fb = `<div class="fallback">${i.emoji}</div>`;
+    return i.img ? `<img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy" decoding="async">` : fb;
+}
+
+function render(cat) {
+    grid.innerHTML = menuItems.filter(i => cat === 'همه' || i.category === cat).map((i, n) =>
+        `<article class="menu-card" style="transition-delay:${Math.min(n * 35, 140)}ms"><div class="item-art" data-emoji="${i.emoji}">${art(i)}</div><div class="item-content"><div class="item-top"><h3 class="item-name">${esc(i.name)}</h3><span class="badge">جدید</span></div><p class="item-desc"></p><div class="item-bottom"><span class="price">${priceText(i.price)}</span>${i.price > 0 ? '<span>تومان</span>' : ''}</div></div></article>`
+    ).join('');
+    grid.querySelectorAll('.menu-card').forEach(c => observer ? observer.observe(c) : c.classList.add('revealed'));
+}
+
+grid.addEventListener('error', e => {
+    if (e.target.tagName === 'IMG') {
+        const a = e.target.parentElement;
+        if (a && a.classList.contains('item-art')) {
+            a.innerHTML = `<div class="fallback">${a.dataset.emoji}</div>`;
+        }
+    }
+}, true);
+
+tabsEl.innerHTML = ['همه', ...menu.map(c => c.name)].map((c, i) => `<button class="tab" type="button" data-category="${c}" aria-pressed="${i === 0}">${c}</button>`).join('');
+tabsEl.addEventListener('click', e => {
+    const tab = e.target.closest('.tab');
+    if (!tab) return;
+    tabsEl.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-pressed', b === tab));
+    render(tab.dataset.category);
+});
+
+addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 8), { passive: true });
+render('همه');
+
+
+</script>
+</body>
+</html>
